@@ -40,3 +40,46 @@ Big image folders and the local `venv` folder are not uploaded to GitHub so the 
 ```bash
 python -m venv venv
 venv\Scripts\activate
+## Usage
+
+Run the main script locally on CPU to load images, train/evaluate the model, and predict the species for a sample image such as `Tiger.jpg`:
+
+```bash
+python app.py
+## Development
+
+1. **Select Target Species:** Filter three classes (**leopard**, **lion**, and **tiger**) from the Kaggle **Animals dataset fifty species** collection for focused, CPU-friendly training.
+2. **Set Up Dependencies:** Add `PyTorch`, `Torchvision`, `Scikit-learn`, `NumPy`, and `Pillow` to `requirements.txt`, and keep large dataset folders and `venv` out of GitHub.
+3. **Load Images and Timestamps:** Use `Pillow` (`PIL`) to open local images and read EXIF capture timestamps, falling back to file modification time when EXIF tags are missing.
+4. **Preprocess Images:** Apply `Torchvision` transforms to resize images, convert them to tensors, and normalize pixel values for **ResNet-50**.
+5. **Extract Feature Vectors:** Pass preprocessed images through a pretrained **ResNet-50** model (`resnet.fc = torch.nn.Identity()`) to extract numerical feature embeddings without training a deep network from scratch on CPU.
+6. **Train and Evaluate Linear SVM:** Train `SVC(kernel="linear", probability=True)` on the extracted embeddings, evaluate accuracy (**97.22%** across 180 evaluated images on CPU), and test inference on `Tiger.jpg`.
+
+## Architecture
+
+### Pipeline Flow
+1. **Local Dataset and Sample Input:** Reads **leopard**, **lion**, and **tiger** images plus test sample `Tiger.jpg`.
+2. **Metadata and Preprocessing:** `Pillow` extracts timestamps; `Torchvision` resizes and normalizes images into input tensors.
+3. **Feature Extraction:** Pretrained **ResNet-50** converts image tensors into feature vectors on CPU.
+4. **Classification and Output:** **Linear SVM** predicts the species with probability scores alongside the image timestamp.
+
+### Component Roles
+- **ResNet-50 (Feature Extractor):** Uses pretrained visual layers and residual connections to turn raw pixels into structured feature vectors without slow deep-network training on CPU.
+- **Linear SVM (Classifier):** Separates species classes in feature space with a linear decision boundary, training and predicting quickly on CPU with low memory overhead.
+## Structure
+
+```text
+Offline_Wildlife_ID/
+├── app.py            # Image loading, EXIF extraction, ResNet-50 features, Linear SVM training/evaluation, and inference
+├── Tiger.jpg         # Sample image for local inference testing
+├── requirements.txt  # Python package dependencies
+└── README.md         # Project documentation
+## Resources
+
+| Resource | Purpose in Project |
+| :--- | :--- |
+| [Animals dataset fifty species on Kaggle](https://www.kaggle.com/datasets/anandvashishtha5362/animals-dataset-fifty-species) | Source dataset (filtered locally to **leopard**, **lion**, and **tiger** subsets) |
+| **PyTorch & Torchvision** | Pretrained **ResNet-50** feature extractor and image preprocessing transforms |
+| **Scikit-learn** | **Linear SVM** classifier (`SVC(kernel='linear', probability=True)`) and accuracy metrics |
+| **Pillow (PIL)** | Opening local image files and reading EXIF capture timestamps |
+| **NumPy** | Handling numerical feature vector arrays on CPU |
