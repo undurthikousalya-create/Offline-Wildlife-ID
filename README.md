@@ -12,6 +12,7 @@ Identifies three animals (**leopard**, **lion**, and **tiger**) from photos on y
 - [Development](#development)
 - [Architecture](#architecture)
 - [Structure](#structure)
+-  [Quick File Links](#quick-file-links)
 - [Resources](#resources)
 
 ## Background
@@ -76,6 +77,10 @@ Offline_Wildlife_ID/
 ├── requirements.txt  # Python dependencies (PyTorch, Torchvision, Scikit-learn, NumPy, Pillow)
 └── README.md         # Project documentation
 ```
+### Quick File Links
+- [app.py](app.py)
+- [Tiger.jpg](Tiger.jpg)
+- [requirements.txt](requirements.txt)
 ## Resources
 
 | Resource | Purpose in Project |
