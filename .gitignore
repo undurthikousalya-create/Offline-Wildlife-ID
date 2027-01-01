@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 *.joblib
 *.pkl
+leopard_dataset/
+lion_dataset/
+tiger_dataset/
