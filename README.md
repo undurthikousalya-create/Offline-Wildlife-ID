@@ -15,7 +15,7 @@ Identifies three animals (**leopard**, **lion**, and **tiger**) from photos on y
 -  [Quick File Links](#quick-file-links)
 - [Resources](#resources)
 - [Streamlit Web App](#streamlit-web-app)
-
+- [Live Demo](#live-demo)
 
 ## Background
 
@@ -103,4 +103,10 @@ The interactive web interface runs on top of the saved **ResNet-50 + Linear SVM*
 ## Run Streamlit Locally
 ```bash
 streamlit run streamlit_app.py
+## Live Demo
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://offline-wildlife-id.streamlit.app)
+
+**Live Demo:** [https://offline-wildlife-id.streamlit.app](https://offline-wildlife-id.streamlit.app)
+
 
