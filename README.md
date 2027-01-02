@@ -90,3 +90,18 @@ Offline_Wildlife_ID/
 | **Scikit-learn** | **Linear SVM** classifier (`SVC(kernel='linear', probability=True)`) and evaluation metrics |
 | **Pillow (PIL)** | Opening local image files and reading EXIF capture timestamps (with file timestamp fallback) |
 | **NumPy** | Managing numerical feature vector arrays on CPU |
+## Live App (Streamlit)
+
+- **View Live App:** [https://your-app-name.streamlit.app](https://your-app-name.streamlit.app) *(replace with your deployed Streamlit Community Cloud URL)*
+
+### Streamlit Web App (`streamlit_app.py`)
+The interactive web interface runs on top of the saved **ResNet-50 + Linear SVM** bundle (`models/wildlife_svm.joblib`) and is organized into a clean sidebar and two focused tabs:
+
+- **Left Sidebar:** Displays project metadata, architecture overview, and usage notes.
+- **Prediction & Metadata Tab:** Upload a wildlife photo to classify it as **leopard**, **lion**, or **tiger**, view confidence bars, and inspect extracted image metadata (including EXIF timestamp with fallback).
+- **SVM Metrics & Confusion Matrix Tab:** Shows automated Matplotlib visualizations for **Accuracy**, **Precision**, **Recall**, and **F1-Score**, plus a **Confusion Matrix** heatmap.
+
+### Run Streamlit Locally
+```bash
+streamlit run streamlit_app.py
+
