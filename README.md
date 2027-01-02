@@ -81,6 +81,7 @@ Offline_Wildlife_ID/
 ```
 ### Quick File Links
 - [app.py](app.py)
+- [streamlit_app.py](streamlit_app.py)
 - [Tiger.jpg](Tiger.jpg)
 - [requirements.txt](requirements.txt)
 ## Resources
