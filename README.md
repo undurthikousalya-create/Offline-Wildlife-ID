@@ -14,7 +14,8 @@ Identifies three animals (**leopard**, **lion**, and **tiger**) from photos on y
 - [Structure](#structure)
 -  [Quick File Links](#quick-file-links)
 - [Resources](#resources)
-- [Streamlit Web App](#sreamlit-web-app)
+- [Streamlit Web App](#streamlit-web-app)
+
 
 ## Background
 
@@ -91,7 +92,7 @@ Offline_Wildlife_ID/
 | **Scikit-learn** | **Linear SVM** classifier (`SVC(kernel='linear', probability=True)`) and evaluation metrics |
 | **Pillow (PIL)** | Opening local image files and reading EXIF capture timestamps (with file timestamp fallback) |
 | **NumPy** | Managing numerical feature vector arrays on CPU |
-## Streamlit Web App (`streamlit_app.py`)
+## Streamlit Web App
 The interactive web interface runs on top of the saved **ResNet-50 + Linear SVM** bundle (`models/wildlife_svm.joblib`) and is organized into a clean sidebar and two focused tabs:
 
 - **Left Sidebar:** Displays project metadata, architecture overview, and usage notes.
