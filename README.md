@@ -17,6 +17,8 @@ Identifies three animals (**leopard**, **lion**, and **tiger**) from photos on y
 - [Streamlit Web App](#streamlit-web-app)
 - [Live Demo](#live-demo)
 
+
+
 ## Background
 
 In forests and remote areas, internet connection is often weak or missing. This project runs locally on your computer using **Python** and works offline. We took three animals (**leopard**, **lion**, and **tiger**) from the Kaggle **Animals dataset fifty species** collection and got **97.22%** accuracy on 180 test images running on a regular CPU.
@@ -103,10 +105,9 @@ The interactive web interface runs on top of the saved **ResNet-50 + Linear SVM*
 ## Run Streamlit Locally
 ```bash
 streamlit run streamlit_app.py
+```
 ## Live Demo
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://offline-wildlife-id.streamlit.app/)
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://offline-wildlife-id.streamlit.app)
-
-**Live Demo:** [https://offline-wildlife-id.streamlit.app](https://offline-wildlife-id.streamlit.app)
-
+[Open Live Demo](https://offline-wildlife-id.streamlit.app/)
 
