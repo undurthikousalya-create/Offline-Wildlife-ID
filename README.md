@@ -90,10 +90,6 @@ Offline_Wildlife_ID/
 | **Scikit-learn** | **Linear SVM** classifier (`SVC(kernel='linear', probability=True)`) and evaluation metrics |
 | **Pillow (PIL)** | Opening local image files and reading EXIF capture timestamps (with file timestamp fallback) |
 | **NumPy** | Managing numerical feature vector arrays on CPU |
-## Live App (Streamlit)
-
-- **View Live App:** [https://your-app-name.streamlit.app](https://your-app-name.streamlit.app) *(replace with your deployed Streamlit Community Cloud URL)*
-
 ### Streamlit Web App (`streamlit_app.py`)
 The interactive web interface runs on top of the saved **ResNet-50 + Linear SVM** bundle (`models/wildlife_svm.joblib`) and is organized into a clean sidebar and two focused tabs:
 
